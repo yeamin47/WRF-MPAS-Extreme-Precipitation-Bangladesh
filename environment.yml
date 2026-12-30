@@ -14,6 +14,8 @@ dependencies:
   - matplotlib
   - cartopy
   - openpyxl
+  - seaborn
+  - tqdm
   - pip
   - pip:
       - wrf-python
