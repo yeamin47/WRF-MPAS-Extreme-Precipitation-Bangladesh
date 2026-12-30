@@ -1,4 +1,4 @@
-# WRF-ARW vs MPAS-A Physics Sensitivity — Extreme Precipitation & Heatwave Analysis over Bangladesh
+# WRF-ARW vs MPAS-A Physics Sensitivity — Extreme Precipitation over Bangladesh
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -9,9 +9,10 @@
 This repository curates the analysis pipeline from my graduate research at **IWFM, BUET**
 (Institute of Water and Flood Management, Bangladesh University of Engineering and Technology),
 comparing **WRF-ARW** and **MPAS-A** (limited-area configuration) across multiple physics-scheme
-members for simulating extreme precipitation and thunderstorm events over Bangladesh. A
-heatwave case study (Relative Humidity, Skin Temperature, 10 m Wind vs. ERA5/MODIS) was
-carried out for EGU 26 conference.
+members for simulating extreme precipitation and thunderstorm events over Bangladesh.
+
+The April–May 2024 heatwave case study is in a separate repository:
+[WRF-MPAS-Heatwave-Bangladesh](https://github.com/yeamin47/WRF-MPAS-Heatwave-Bangladesh).
 
 The notebooks here are a curated, cleaned subset of a much larger experiment tree — selected to
 show the full pipeline end to end: raw model output → CF-compliant extraction → regridding →
@@ -26,7 +27,7 @@ wrf-mpas-bangladesh/
 │   ├── 02_bias_correction/       # CHIRPS scaling bias correction, BMD station -> Thiessen-gridded NetCDF
 │   ├── 03_verification_met/      # MET grid_stat pipelines (precip, wind) for skill verification
 │   ├── 04_skill_scores/          # CSI/NRMSE, spatial bias maps, multi-station performance panels
-│   ├── 05_case_studies/          # Event visualizations + joint heatwave case study (RH/LST/Wind vs obs)
+│   ├── 05_case_studies/          # Event visualization + WRF domain map
 │   └── 06_utilities/             # Reusable tools: CF-compliance converter, ECMWF wind splitter, MET-stat-to-Excel
 ├── src/                          # (planned) shared helper functions factored out of the notebooks
 ├── config/                       # MET config templates, namelist examples
@@ -53,12 +54,9 @@ wrf-mpas-bangladesh/
 | 10 | `04_skill_scores/station_performance_panel.ipynb` | Multi-metric station performance panel (precipitation distribution + KGE spatial skill) across Observation/WRF/MPAS. |
 | 11 | `05_case_studies/extreme_precip_visualization.ipynb` | Multi-scheme 24 h precipitation visualization for the extreme-precipitation case event. |
 | 12 | `05_case_studies/wrf_domain_map.ipynb` | WRF domain configuration map. |
-| 13 | `05_case_studies/heatwave_rh_era5_vs_model.ipynb` | **Joint w/ Fahim.** Relative humidity: ERA5 vs. model comparison for the heatwave case study. |
-| 14 | `05_case_studies/heatwave_lst_modis_vs_model.ipynb` | **Joint w/ Fahim.** Land skin temperature: MODIS LST vs. model TSK, with bias/RMSE/MAE and time series. |
-| 15 | `05_case_studies/heatwave_wind_era5_vs_model.ipynb` | **Joint w/ Fahim.** 10 m wind: ERA5 vs. model comparison. |
-| 16 | `06_utilities/cf_compliance_converter.ipynb` | Generic WRF/CHIRPS → CF-1.8 NetCDF converter (dimension renaming, standard_name/units metadata). |
-| 17 | `06_utilities/ecmwf_wind_splitter.ipynb` | Reusable tool: splits ECMWF/ERA5 wind NetCDF by pressure level × component × time chunk into CF-1.8 files. |
-| 18 | `06_utilities/met_stat_to_excel.ipynb` | Parses MET `grid_stat` `.stat` output (WRF and MPAS) into formatted multi-sheet Excel workbooks. |
+| 13 | `06_utilities/cf_compliance_converter.ipynb` | Generic WRF/CHIRPS → CF-1.8 NetCDF converter (dimension renaming, standard_name/units metadata). |
+| 14 | `06_utilities/ecmwf_wind_splitter.ipynb` | Reusable tool: splits ECMWF/ERA5 wind NetCDF by pressure level × component × time chunk into CF-1.8 files. |
+| 15 | `06_utilities/met_stat_to_excel.ipynb` | Parses MET `grid_stat` `.stat` output (WRF and MPAS) into formatted multi-sheet Excel workbooks. |
 
 ## Methodology Notes
 
@@ -97,9 +95,8 @@ jupyter lab
 
 ## Acknowledgments
 
-Research conducted at IWFM, BUET. The heatwave case study notebooks
-(`05_case_studies/heatwave_*`) were joint work with my labmate **Fahim**; the remaining
-notebooks are my own contributions to the WRF vs. MPAS-A extreme-precipitation study.
+Research conducted at IWFM, BUET. The notebooks here are my own contributions to the
+WRF vs. MPAS-A extreme-precipitation study.
 
 ## License
 
